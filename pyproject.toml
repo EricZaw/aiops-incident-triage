@@ -3,7 +3,7 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "noc-copilot"
+name = "aiops-incident-triage"
 version = "0.2.0"
 description = "AI investigator for network incidents: read-only tools, evidence-checked diagnoses, a benchmark and MAS TRM-ready drafts."
 readme = "README.md"

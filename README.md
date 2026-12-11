@@ -1,6 +1,6 @@
 # NOC Copilot: AI Incident Investigation for Regulated Networks
 
-[![CI](https://github.com/EricZaw/noc-copilot/actions/workflows/ci.yml/badge.svg)](https://github.com/EricZaw/noc-copilot/actions/workflows/ci.yml)
+[![CI](https://github.com/EricZaw/aiops-incident-triage/actions/workflows/ci.yml/badge.svg)](https://github.com/EricZaw/aiops-incident-triage/actions/workflows/ci.yml)
 
 When a carrier backbone fails at 2am, the NOC gets hundreds of alarms at once. Correlation rules help, until the one alarm they depend on never arrives: the syslog server was behind the failed link, the DWDM shelf doesn't send syslog, or the "network" alarm is really an application that stopped answering.
 
@@ -79,7 +79,7 @@ The same read-only tools are exposed over the Model Context Protocol, marked rea
 
 ```json
 {"mcpServers": {"noc-triage": {"command": "aiops-mcp",
-  "args": ["--scenario", "/path/to/noc-copilot/scenarios/06-core-switch-silent-failure.yaml"]}}}
+  "args": ["--scenario", "/path/to/aiops-incident-triage/scenarios/06-core-switch-silent-failure.yaml"]}}}
 ```
 
 Then ask Claude: *"Investigate the outage. What is the root cause, and what's the evidence?"*
@@ -87,8 +87,8 @@ Then ask Claude: *"Investigate the outage. What is the root cause, and what's th
 ## Quick start
 
 ```bash
-git clone https://github.com/EricZaw/noc-copilot.git
-cd noc-copilot
+git clone https://github.com/EricZaw/aiops-incident-triage.git
+cd aiops-incident-triage
 python -m venv .venv && source .venv/bin/activate
 pip install -e ".[ai,mcp,dev]"
 
