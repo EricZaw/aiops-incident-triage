@@ -1,0 +1,81 @@
+id: 06-core-switch-silent-failure
+title: 'Core switch power failure: neighbours report link down, core is silent'
+difficulty: hard
+tags:
+- device-failure
+- silent-device
+topology: ../data/topology.yaml
+discovered_at: '2026-11-20T02:14:00+08:00'
+truth:
+  device: sg-core-01
+  fault_type: device_failure
+notes: Rules pick the most upstream alarm (sg-wan-01 link). The common neighbour is the core, which is unreachable.
+changes: []
+device_state:
+  sg-core-01:
+    '*': '% Connection timed out: device unreachable (no response on management or console server port 7; console server reports
+      ''no power on line 7'')'
+  sg-wan-01:
+    show interface tengigabitethernet0/0/1: "TenGigabitEthernet0/0/1 is down, line protocol is down\n  Description: UPLINK\
+      \ to sg-core-01 Te1/0/1"
+    show cdp neighbors: No CDP neighbor on Te0/0/1 (was sg-core-01, hold time expired)
+    show interfaces summary: TenGigabitEthernet0/0/1 down/down (to sg-core-01). TenGigabitEthernet0/1/0 up/up.
+logs: '2026-11-20T02:10:00+08:00 sg-core-01 %SYS-6-LOGGINGHOST_STARTSTOP: Logging to host 10.0.9.20 port 514 started
+
+  2026-11-20T02:12:00+08:00 sg-wan-01 %NTP-5-PEERSYNC: NTP synced to peer 10.0.9.1
+
+  2026-11-20T02:14:02+08:00 sg-wan-01 %LINK-3-UPDOWN: Interface TenGigabitEthernet0/0/1, changed state to down
+
+  2026-11-20T02:14:02+08:00 sg-wan-01 %LINEPROTO-5-UPDOWN: Line protocol on Interface TenGigabitEthernet0/0/1, changed state
+  to down
+
+  2026-11-20T02:14:02+08:00 sg-f5-01 01070417:0: Link: 1.1 is DOWN (to sg-core-01)
+
+  2026-11-20T02:14:02+08:00 sg-fw-01 Interface ethernet1/1 link down (to sg-core-01)
+
+  2026-11-20T02:14:02+08:00 sg-fw-02 Interface ethernet1/1 link down (to sg-core-01)
+
+  2026-11-20T02:14:03+08:00 sg-acc-12 %LINK-3-UPDOWN: Interface TenGigabitEthernet1/1/1, changed state to down
+
+  2026-11-20T02:14:03+08:00 sg-acc-12 %LINEPROTO-5-UPDOWN: Line protocol on Interface TenGigabitEthernet1/1/1, changed state
+  to down
+
+  2026-11-20T02:14:15+08:00 sg-f5-01 Pool /Common/pool_hq_trading member /Common/10.50.10.11:443 monitor status down. [ /Common/https_head:
+  down ]
+
+  2026-11-20T02:14:16+08:00 sg-f5-01 Pool /Common/pool_hq_trading member /Common/10.50.10.12:443 monitor status down. [ /Common/https_head:
+  down ]
+
+  2026-11-20T02:14:17+08:00 sg-f5-01 Pool /Common/pool_hq_risk member /Common/10.50.20.11:8443 monitor status down. [ /Common/https_head:
+  down ]
+
+  2026-11-20T02:14:18+08:00 sg-f5-01 Pool /Common/pool_hq_risk member /Common/10.50.20.12:8443 monitor status down. [ /Common/https_head:
+  down ]
+
+  2026-11-20T02:14:45+08:00 sg-f5-01 Pool /Common/pool_hq_trading member /Common/10.50.10.11:443 monitor status down. [ /Common/https_head:
+  down ]
+
+  2026-11-20T02:14:46+08:00 sg-f5-01 Pool /Common/pool_hq_trading member /Common/10.50.10.12:443 monitor status down. [ /Common/https_head:
+  down ]
+
+  2026-11-20T02:14:47+08:00 sg-f5-01 Pool /Common/pool_hq_risk member /Common/10.50.20.11:8443 monitor status down. [ /Common/https_head:
+  down ]
+
+  2026-11-20T02:14:48+08:00 sg-f5-01 Pool /Common/pool_hq_risk member /Common/10.50.20.12:8443 monitor status down. [ /Common/https_head:
+  down ]
+
+  2026-11-20T02:15:15+08:00 sg-f5-01 Pool /Common/pool_hq_trading member /Common/10.50.10.11:443 monitor status down. [ /Common/https_head:
+  down ]
+
+  2026-11-20T02:15:16+08:00 sg-f5-01 Pool /Common/pool_hq_trading member /Common/10.50.10.12:443 monitor status down. [ /Common/https_head:
+  down ]
+
+  2026-11-20T02:15:17+08:00 sg-f5-01 Pool /Common/pool_hq_risk member /Common/10.50.20.11:8443 monitor status down. [ /Common/https_head:
+  down ]
+
+  2026-11-20T02:15:18+08:00 sg-f5-01 Pool /Common/pool_hq_risk member /Common/10.50.20.12:8443 monitor status down. [ /Common/https_head:
+  down ]
+
+  2026-11-20T02:29:00+08:00 sg-acc-12 %SEC_LOGIN-5-LOGIN_SUCCESS: Login Success [user: noc_ro] [Source: 10.0.9.50]
+
+  '

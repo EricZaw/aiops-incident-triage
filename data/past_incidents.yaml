@@ -1,0 +1,50 @@
+# Fictional past incident records, in the style of ITSM problem records.
+incidents:
+  - id: PRB-2025-0412
+    title: Carrier backbone cut, APAC lost HQ DC
+    symptoms: sg-wan-01 TenGigabitEthernet0/1/0 down, BGP to HQ down at SG, HK and Tokyo, F5 HQ pools down
+    root_cause: Carrier fibre cut between Singapore and the HQ data centre
+    resolution: Carrier repaired in 44 minutes. Escalated with carrier ticket and circuit ID.
+    lesson: HK and Tokyo BGP alarms are symptoms of the Singapore carrier link. Check the circuit, not each site.
+  - id: PRB-2025-0618
+    title: DWDM amplifier failure looked like a router problem
+    symptoms: Router link down on the carrier interface, no router hardware errors
+    root_cause: Loss of signal on the DWDM shelf; the shelf had syslog forwarding disabled
+    resolution: Field engineer replaced the amplifier card
+    lesson: When a carrier-facing link drops, check the DWDM alarm table and optical power. The DWDM may be silent.
+  - id: PRB-2025-0903
+    title: Core switch power supply failure
+    symptoms: Many devices reported link down on their uplinks at the same second; the core itself logged nothing
+    root_cause: Both power supplies on the core switch failed (shared PDU breaker)
+    resolution: Restored power, moved PSUs to separate PDUs
+    lesson: Many neighbours losing links at once, plus a silent device, points to the silent device. Check console server and power.
+  - id: PRB-2026-0117
+    title: Trading app outage after a bad deployment
+    symptoms: F5 pool members down with TCP RST (connection refused), WAN and BGP healthy
+    root_cause: Application deployment stopped the services at HQ
+    resolution: Application team rolled back the release
+    lesson: Connection refused means the network path works and the server answered with RST. Escalate to the app team.
+  - id: PRB-2026-0302
+    title: Firewall HA failover from link monitoring
+    symptoms: PAN-OS HA moved Active to Passive, link group failure on ethernet1/3
+    root_cause: Faulty optic on the firewall uplink
+    resolution: Replaced optic, failed back in a change window
+    lesson: Check the HA reason (link or path monitoring) before failing back.
+  - id: PRB-2026-0520
+    title: BGP did not come back after IOS upgrade
+    symptoms: BGP neighbors Idle (Admin) right after a router upgrade
+    root_cause: Neighbors left shut down after the upgrade; post-check step skipped
+    resolution: Change implementer re-enabled neighbors under the same change
+    lesson: A failure inside a change window on the same device is change-induced. Call the change owner first.
+  - id: PRB-2026-0711
+    title: Syslog gap during WAN outage
+    symptoms: Only remote sites logged the outage; the hub router logs were missing
+    root_cause: The syslog collector was reachable only through the failed path; hub logs were buffered locally
+    resolution: Added a second syslog collector reachable without the WAN
+    lesson: Missing logs from a hub during an outage can mean the hub is the failure point. Check its local buffer.
+  - id: PRB-2026-0905
+    title: Firewall dataplane CPU saturation
+    symptoms: Dataplane CPU above 95 percent, session table nearly full, slow applications
+    root_cause: New market data feed onboarded without capacity review
+    resolution: Applied QoS and moved the feed to a dedicated firewall
+    lesson: Check top sources in the resource monitor and any recent onboarding.

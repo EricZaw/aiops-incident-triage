@@ -1,0 +1,82 @@
+id: 16-carrier-flap
+title: Carrier backbone flapping
+difficulty: easy
+tags:
+- wan
+- flap
+topology: ../data/topology.yaml
+discovered_at: '2026-11-20T02:14:00+08:00'
+truth:
+  device: sg-wan-01
+  fault_type: carrier_link_failure
+notes: Repeated down/up on the carrier link.
+changes: []
+device_state:
+  sg-wan-01:
+    show interface tengigabitethernet0/1/0: "TenGigabitEthernet0/1/0 is up, line protocol is up\n  carrier transitions 8 in\
+      \ 5 minutes\n  Input errors 18,220, CRC 18,004"
+logs: '2026-11-20T02:10:00+08:00 sg-core-01 %SYS-6-LOGGINGHOST_STARTSTOP: Logging to host 10.0.9.20 port 514 started
+
+  2026-11-20T02:12:00+08:00 sg-wan-01 %NTP-5-PEERSYNC: NTP synced to peer 10.0.9.1
+
+  2026-11-20T02:14:03+08:00 sg-wan-01 %LINK-3-UPDOWN: Interface TenGigabitEthernet0/1/0, changed state to down
+
+  2026-11-20T02:14:03+08:00 sg-wan-01 %LINEPROTO-5-UPDOWN: Line protocol on Interface TenGigabitEthernet0/1/0, changed state
+  to down
+
+  2026-11-20T02:14:05+08:00 sg-wan-01 %BGP-5-ADJCHANGE: neighbor 10.255.0.1 Down Interface flap
+
+  2026-11-20T02:14:07+08:00 hk-wan-01 %BGP-5-ADJCHANGE: neighbor 10.255.0.1 Down Hold timer expired
+
+  2026-11-20T02:14:08+08:00 tyo-wan-01 %BGP-5-ADJCHANGE: neighbor 10.255.0.1 Down Hold timer expired
+
+  2026-11-20T02:14:21+08:00 sg-f5-01 Pool /Common/pool_hq_trading member /Common/10.50.10.11:443 monitor status down. [ /Common/https_head:
+  down ]
+
+  2026-11-20T02:14:22+08:00 sg-f5-01 Pool /Common/pool_hq_trading member /Common/10.50.10.12:443 monitor status down. [ /Common/https_head:
+  down ]
+
+  2026-11-20T02:14:23+08:00 sg-f5-01 Pool /Common/pool_hq_risk member /Common/10.50.20.11:8443 monitor status down. [ /Common/https_head:
+  down ]
+
+  2026-11-20T02:14:24+08:00 sg-f5-01 Pool /Common/pool_hq_risk member /Common/10.50.20.12:8443 monitor status down. [ /Common/https_head:
+  down ]
+
+  2026-11-20T02:14:43+08:00 sg-wan-01 %LINK-3-UPDOWN: Interface TenGigabitEthernet0/1/0, changed state to up
+
+  2026-11-20T02:14:51+08:00 sg-f5-01 Pool /Common/pool_hq_trading member /Common/10.50.10.11:443 monitor status down. [ /Common/https_head:
+  down ]
+
+  2026-11-20T02:14:52+08:00 sg-f5-01 Pool /Common/pool_hq_trading member /Common/10.50.10.12:443 monitor status down. [ /Common/https_head:
+  down ]
+
+  2026-11-20T02:14:53+08:00 sg-f5-01 Pool /Common/pool_hq_risk member /Common/10.50.20.11:8443 monitor status down. [ /Common/https_head:
+  down ]
+
+  2026-11-20T02:14:54+08:00 sg-f5-01 Pool /Common/pool_hq_risk member /Common/10.50.20.12:8443 monitor status down. [ /Common/https_head:
+  down ]
+
+  2026-11-20T02:15:23+08:00 sg-wan-01 %LINK-3-UPDOWN: Interface TenGigabitEthernet0/1/0, changed state to down
+
+  2026-11-20T02:15:23+08:00 sg-wan-01 %LINEPROTO-5-UPDOWN: Line protocol on Interface TenGigabitEthernet0/1/0, changed state
+  to down
+
+  2026-11-20T02:16:03+08:00 sg-wan-01 %LINK-3-UPDOWN: Interface TenGigabitEthernet0/1/0, changed state to up
+
+  2026-11-20T02:16:43+08:00 sg-wan-01 %LINK-3-UPDOWN: Interface TenGigabitEthernet0/1/0, changed state to down
+
+  2026-11-20T02:16:43+08:00 sg-wan-01 %LINEPROTO-5-UPDOWN: Line protocol on Interface TenGigabitEthernet0/1/0, changed state
+  to down
+
+  2026-11-20T02:17:23+08:00 sg-wan-01 %LINK-3-UPDOWN: Interface TenGigabitEthernet0/1/0, changed state to up
+
+  2026-11-20T02:18:03+08:00 sg-wan-01 %LINK-3-UPDOWN: Interface TenGigabitEthernet0/1/0, changed state to down
+
+  2026-11-20T02:18:03+08:00 sg-wan-01 %LINEPROTO-5-UPDOWN: Line protocol on Interface TenGigabitEthernet0/1/0, changed state
+  to down
+
+  2026-11-20T02:18:43+08:00 sg-wan-01 %LINK-3-UPDOWN: Interface TenGigabitEthernet0/1/0, changed state to up
+
+  2026-11-20T02:29:00+08:00 sg-acc-12 %SEC_LOGIN-5-LOGIN_SUCCESS: Login Success [user: noc_ro] [Source: 10.0.9.50]
+
+  '

@@ -1,0 +1,54 @@
+# Fictional regional network: Singapore is the APAC hub with the carrier link to the HQ data centre.
+# "upstream" = what a device depends on to deliver its service.
+devices:
+  - name: sg-dwdm-01
+    role: optical-transport
+    site: Singapore
+    upstream: []
+    service: Optical transport for the carrier backbone circuit
+  - name: sg-wan-01
+    role: wan-router
+    site: Singapore
+    upstream: [sg-dwdm-01]
+    service: APAC to HQ DC connectivity (carrier backbone)
+  - name: hk-wan-01
+    role: wan-router
+    site: Hong Kong
+    upstream: [sg-wan-01]
+    service: Hong Kong office access to HQ DC
+  - name: tyo-wan-01
+    role: wan-router
+    site: Tokyo
+    upstream: [sg-wan-01]
+    service: Tokyo office access to HQ DC
+  - name: sg-core-01
+    role: core-switch
+    site: Singapore
+    upstream: [sg-wan-01]
+  - name: sg-f5-01
+    role: load-balancer
+    site: Singapore
+    upstream: [sg-core-01, hq-app-cluster]
+    service: Trading and risk applications (hosted in HQ DC)
+  - name: sg-fw-01
+    role: firewall
+    site: Singapore
+    upstream: [sg-core-01]
+    peers: [sg-fw-02]
+    service: Internet and partner access
+  - name: sg-fw-02
+    role: firewall
+    site: Singapore
+    upstream: [sg-core-01]
+    peers: [sg-fw-01]
+    service: Internet and partner access
+  - name: sg-acc-12
+    role: access-switch
+    site: Singapore
+    upstream: [sg-core-01]
+    service: Level 12 user access
+  - name: hq-app-cluster
+    role: server-cluster
+    site: HQ DC
+    upstream: []
+    service: Trading and risk application servers (no network syslog)

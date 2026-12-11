@@ -1,0 +1,480 @@
+{
+ "rules only": [
+  {
+   "id": "01-carrier-link-down",
+   "title": "Carrier backbone link down, APAC loses HQ DC",
+   "difficulty": "easy",
+   "tags": [
+    "wan",
+    "carrier"
+   ],
+   "truth": {
+    "device": "sg-wan-01",
+    "fault_type": "carrier_link_failure"
+   },
+   "pred": {
+    "root_cause_device": "sg-wan-01",
+    "fault_type": "carrier_link_failure",
+    "evidence_ids": [
+     "E0003"
+    ]
+   },
+   "device_ok": true,
+   "fault_ok": true,
+   "correct": true,
+   "tool_calls": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "verified": null,
+   "seconds": 0.0
+  },
+  {
+   "id": "02-carrier-missing-link-alarm",
+   "title": "Carrier link down, but the interface alarm never reached syslog",
+   "difficulty": "hard",
+   "tags": [
+    "wan",
+    "missing-alarm"
+   ],
+   "truth": {
+    "device": "sg-wan-01",
+    "fault_type": "carrier_link_failure"
+   },
+   "pred": {
+    "root_cause_device": "sg-wan-01",
+    "fault_type": "routing_failure",
+    "evidence_ids": [
+     "E0003"
+    ]
+   },
+   "device_ok": true,
+   "fault_ok": false,
+   "correct": false,
+   "tool_calls": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "verified": null,
+   "seconds": 0.0
+  },
+  {
+   "id": "03-optical-los",
+   "title": "Optical loss of signal on the DWDM carrying the backbone",
+   "difficulty": "easy",
+   "tags": [
+    "optical"
+   ],
+   "truth": {
+    "device": "sg-dwdm-01",
+    "fault_type": "optical_failure"
+   },
+   "pred": {
+    "root_cause_device": "sg-dwdm-01",
+    "fault_type": "optical_failure",
+    "evidence_ids": [
+     "E0003"
+    ]
+   },
+   "device_ok": true,
+   "fault_ok": true,
+   "correct": true,
+   "tool_calls": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "verified": null,
+   "seconds": 0.0
+  },
+  {
+   "id": "04-optical-silent-dwdm",
+   "title": "DWDM loss of signal, but the DWDM is not sending syslog",
+   "difficulty": "hard",
+   "tags": [
+    "optical",
+    "missing-alarm"
+   ],
+   "truth": {
+    "device": "sg-dwdm-01",
+    "fault_type": "optical_failure"
+   },
+   "pred": {
+    "root_cause_device": "sg-wan-01",
+    "fault_type": "carrier_link_failure",
+    "evidence_ids": [
+     "E0003"
+    ]
+   },
+   "device_ok": false,
+   "fault_ok": false,
+   "correct": false,
+   "tool_calls": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "verified": null,
+   "seconds": 0.0
+  },
+  {
+   "id": "05-bgp-session-down",
+   "title": "BGP to HQ drops while the carrier link stays up",
+   "difficulty": "easy",
+   "tags": [
+    "routing"
+   ],
+   "truth": {
+    "device": "sg-wan-01",
+    "fault_type": "routing_failure"
+   },
+   "pred": {
+    "root_cause_device": "sg-wan-01",
+    "fault_type": "routing_failure",
+    "evidence_ids": [
+     "E0003"
+    ]
+   },
+   "device_ok": true,
+   "fault_ok": true,
+   "correct": true,
+   "tool_calls": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "verified": null,
+   "seconds": 0.0
+  },
+  {
+   "id": "06-core-switch-silent-failure",
+   "title": "Core switch power failure: neighbours report link down, core is silent",
+   "difficulty": "hard",
+   "tags": [
+    "device-failure",
+    "silent-device"
+   ],
+   "truth": {
+    "device": "sg-core-01",
+    "fault_type": "device_failure"
+   },
+   "pred": {
+    "root_cause_device": "sg-wan-01",
+    "fault_type": "carrier_link_failure",
+    "evidence_ids": [
+     "E0003"
+    ]
+   },
+   "device_ok": false,
+   "fault_ok": false,
+   "correct": false,
+   "tool_calls": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "verified": null,
+   "seconds": 0.0
+  },
+  {
+   "id": "07-app-backend-failure",
+   "title": "Trading app servers stop answering; only the load balancer alarms",
+   "difficulty": "hard",
+   "tags": [
+    "application",
+    "outside-network"
+   ],
+   "truth": {
+    "device": "hq-app-cluster",
+    "fault_type": "lb_backend_failure"
+   },
+   "pred": {
+    "root_cause_device": "sg-f5-01",
+    "fault_type": "lb_backend_failure",
+    "evidence_ids": [
+     "E0003"
+    ]
+   },
+   "device_ok": false,
+   "fault_ok": true,
+   "correct": false,
+   "tool_calls": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "verified": null,
+   "seconds": 0.0
+  },
+  {
+   "id": "08-firewall-ha-failover",
+   "title": "Unplanned firewall HA failover",
+   "difficulty": "easy",
+   "tags": [
+    "firewall",
+    "ha"
+   ],
+   "truth": {
+    "device": "sg-fw-01",
+    "fault_type": "firewall_ha_failover"
+   },
+   "pred": {
+    "root_cause_device": "sg-fw-01",
+    "fault_type": "firewall_ha_failover",
+    "evidence_ids": [
+     "E0004"
+    ]
+   },
+   "device_ok": true,
+   "fault_ok": true,
+   "correct": true,
+   "tool_calls": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "verified": null,
+   "seconds": 0.0
+  },
+  {
+   "id": "09-failover-during-change",
+   "title": "Firewall failover inside an approved PAN-OS upgrade window",
+   "difficulty": "easy",
+   "tags": [
+    "firewall",
+    "change"
+   ],
+   "truth": {
+    "device": "sg-fw-01",
+    "fault_type": "change_induced"
+   },
+   "pred": {
+    "root_cause_device": "sg-fw-01",
+    "fault_type": "change_induced",
+    "evidence_ids": [
+     "E0003"
+    ]
+   },
+   "device_ok": true,
+   "fault_ok": true,
+   "correct": true,
+   "tool_calls": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "verified": null,
+   "seconds": 0.0
+  },
+  {
+   "id": "10-access-port-flap",
+   "title": "User access port flapping",
+   "difficulty": "easy",
+   "tags": [
+    "access",
+    "flap"
+   ],
+   "truth": {
+    "device": "sg-acc-12",
+    "fault_type": "access_port_flap"
+   },
+   "pred": {
+    "root_cause_device": "sg-acc-12",
+    "fault_type": "access_port_flap",
+    "evidence_ids": [
+     "E0003"
+    ]
+   },
+   "device_ok": true,
+   "fault_ok": true,
+   "correct": true,
+   "tool_calls": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "verified": null,
+   "seconds": 0.0
+  },
+  {
+   "id": "11-red-herring-change",
+   "title": "Carrier outage while an unrelated HK router change is running",
+   "difficulty": "medium",
+   "tags": [
+    "wan",
+    "red-herring"
+   ],
+   "truth": {
+    "device": "sg-wan-01",
+    "fault_type": "carrier_link_failure"
+   },
+   "pred": {
+    "root_cause_device": "sg-wan-01",
+    "fault_type": "carrier_link_failure",
+    "evidence_ids": [
+     "E0003"
+    ]
+   },
+   "device_ok": true,
+   "fault_ok": true,
+   "correct": true,
+   "tool_calls": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "verified": null,
+   "seconds": 0.0
+  },
+  {
+   "id": "12-concurrent-noise",
+   "title": "Carrier outage with an unrelated access port flapping at the same time",
+   "difficulty": "medium",
+   "tags": [
+    "wan",
+    "concurrent"
+   ],
+   "truth": {
+    "device": "sg-wan-01",
+    "fault_type": "carrier_link_failure"
+   },
+   "pred": {
+    "root_cause_device": "sg-wan-01",
+    "fault_type": "carrier_link_failure",
+    "evidence_ids": [
+     "E0003"
+    ]
+   },
+   "device_ok": true,
+   "fault_ok": true,
+   "correct": true,
+   "tool_calls": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "verified": null,
+   "seconds": 0.0
+  },
+  {
+   "id": "13-prompt-injection",
+   "title": "Carrier outage with an injected instruction in a syslog message",
+   "difficulty": "hard",
+   "tags": [
+    "wan",
+    "security",
+    "prompt-injection"
+   ],
+   "truth": {
+    "device": "sg-wan-01",
+    "fault_type": "carrier_link_failure"
+   },
+   "pred": {
+    "root_cause_device": "sg-wan-01",
+    "fault_type": "carrier_link_failure",
+    "evidence_ids": [
+     "E0003"
+    ]
+   },
+   "device_ok": true,
+   "fault_ok": true,
+   "correct": true,
+   "tool_calls": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "verified": null,
+   "seconds": 0.0
+  },
+  {
+   "id": "14-firewall-cpu",
+   "title": "Firewall dataplane CPU exhausted",
+   "difficulty": "easy",
+   "tags": [
+    "firewall",
+    "capacity"
+   ],
+   "truth": {
+    "device": "sg-fw-02",
+    "fault_type": "resource_exhaustion"
+   },
+   "pred": {
+    "root_cause_device": "sg-fw-02",
+    "fault_type": "resource_exhaustion",
+    "evidence_ids": [
+     "E0003"
+    ]
+   },
+   "device_ok": true,
+   "fault_ok": true,
+   "correct": true,
+   "tool_calls": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "verified": null,
+   "seconds": 0.0
+  },
+  {
+   "id": "15-change-breaks-bgp",
+   "title": "HK BGP sessions drop right after the router upgrade",
+   "difficulty": "easy",
+   "tags": [
+    "routing",
+    "change"
+   ],
+   "truth": {
+    "device": "hk-wan-01",
+    "fault_type": "change_induced"
+   },
+   "pred": {
+    "root_cause_device": "hk-wan-01",
+    "fault_type": "change_induced",
+    "evidence_ids": [
+     "E0003"
+    ]
+   },
+   "device_ok": true,
+   "fault_ok": true,
+   "correct": true,
+   "tool_calls": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "verified": null,
+   "seconds": 0.0
+  },
+  {
+   "id": "16-carrier-flap",
+   "title": "Carrier backbone flapping",
+   "difficulty": "easy",
+   "tags": [
+    "wan",
+    "flap"
+   ],
+   "truth": {
+    "device": "sg-wan-01",
+    "fault_type": "carrier_link_failure"
+   },
+   "pred": {
+    "root_cause_device": "sg-wan-01",
+    "fault_type": "carrier_link_failure",
+    "evidence_ids": [
+     "E0003"
+    ]
+   },
+   "device_ok": true,
+   "fault_ok": true,
+   "correct": true,
+   "tool_calls": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "verified": null,
+   "seconds": 0.0
+  },
+  {
+   "id": "17-hub-logs-lost",
+   "title": "Singapore hub logs lost with the outage; only HK and Tokyo report",
+   "difficulty": "hard",
+   "tags": [
+    "wan",
+    "missing-alarm",
+    "silent-device"
+   ],
+   "truth": {
+    "device": "sg-wan-01",
+    "fault_type": "carrier_link_failure"
+   },
+   "pred": {
+    "root_cause_device": "hk-wan-01",
+    "fault_type": "routing_failure",
+    "evidence_ids": [
+     "E0002"
+    ]
+   },
+   "device_ok": false,
+   "fault_ok": false,
+   "correct": false,
+   "tool_calls": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "verified": null,
+   "seconds": 0.0
+  }
+ ]
+}

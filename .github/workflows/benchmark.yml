@@ -1,0 +1,72 @@
+name: AI benchmark
+
+# Manual only: Actions tab -> "AI benchmark" -> "Run workflow".
+# Needs the repository secret ANTHROPIC_API_KEY for the agent modes.
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "rules (free), agent, or both"
+        type: choice
+        options: [both, agent, rules]
+        default: both
+      model:
+        description: "Model ID (empty = default in aiops_triage/agent.py)"
+        type: string
+        default: ""
+      only:
+        description: "Optional: space-separated scenario IDs (empty = all 17)"
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ai-benchmark
+  cancel-in-progress: false
+
+jobs:
+  benchmark:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: pip install -e ".[ai]"
+      - name: Check the API key is set
+        if: inputs.mode != 'rules'
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          if [ -z "$ANTHROPIC_API_KEY" ]; then
+            echo "::error::Add the repository secret ANTHROPIC_API_KEY (Settings > Secrets and variables > Actions)."
+            exit 1
+          fi
+      - name: Run benchmark
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          MODE: ${{ inputs.mode }}
+          MODEL: ${{ inputs.model }}
+          ONLY: ${{ inputs.only }}
+        run: |
+          args=(eval --mode "$MODE" --out-dir benchmark-run)
+          if [ -n "$MODEL" ]; then args+=(--model "$MODEL"); fi
+          if [ -n "$ONLY" ]; then read -ra ids <<< "$ONLY"; args+=(--only "${ids[@]}"); fi
+          aiops-triage "${args[@]}"
+      - name: Show results on the run page
+        if: always()
+        run: |
+          if [ -f benchmark-run/results.md ]; then
+            { echo "## Benchmark results"; echo; cat benchmark-run/results.md; } >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Save results
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: benchmark-results
+          path: benchmark-run/
+          if-no-files-found: ignore

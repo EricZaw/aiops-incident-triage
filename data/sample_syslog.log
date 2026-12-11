@@ -1,0 +1,60 @@
+2026-11-18T02:10:00+08:00 sg-core-01 %SYS-6-LOGGINGHOST_STARTSTOP: Logging to host 10.0.9.20 port 514 started
+2026-11-18T02:12:30+08:00 sg-wan-01 %NTP-5-PEERSYNC: NTP synced to peer 10.0.9.1
+2026-11-18T02:14:03+08:00 sg-wan-01 %LINK-3-UPDOWN: Interface TenGigabitEthernet0/1/0, changed state to down
+2026-11-18T02:14:03+08:00 sg-wan-01 %LINEPROTO-5-UPDOWN: Line protocol on Interface TenGigabitEthernet0/1/0, changed state to down
+2026-11-18T02:14:04+08:00 sg-wan-01 %BGP-5-ADJCHANGE: neighbor 192.0.2.1 Down BFD adjacency down
+2026-11-18T02:14:05+08:00 sg-wan-01 %BGP-5-ADJCHANGE: neighbor 10.255.0.1 Down Interface flap
+2026-11-18T02:14:06+08:00 hk-wan-01 %BGP-5-ADJCHANGE: neighbor 10.255.0.1 Down Hold timer expired
+2026-11-18T02:14:07+08:00 tyo-wan-01 %BGP-5-ADJCHANGE: neighbor 10.255.0.1 Down Hold timer expired
+2026-11-18T02:14:20+08:00 sg-f5-01 Pool /Common/pool_hq_trading member /Common/10.50.10.11:443 monitor status down. [ /Common/https_head: down ]
+2026-11-18T02:14:21+08:00 sg-f5-01 Pool /Common/pool_hq_trading member /Common/10.50.10.12:443 monitor status down. [ /Common/https_head: down ]
+2026-11-18T02:14:22+08:00 sg-f5-01 Pool /Common/pool_hq_risk member /Common/10.50.20.11:8443 monitor status down. [ /Common/https_head: down ]
+2026-11-18T02:14:23+08:00 sg-f5-01 Pool /Common/pool_hq_risk member /Common/10.50.20.12:8443 monitor status down. [ /Common/https_head: down ]
+2026-11-18T02:14:50+08:00 sg-f5-01 Pool /Common/pool_hq_trading member /Common/10.50.10.11:443 monitor status down. [ /Common/https_head: down ]
+2026-11-18T02:14:51+08:00 sg-f5-01 Pool /Common/pool_hq_trading member /Common/10.50.10.12:443 monitor status down. [ /Common/https_head: down ]
+2026-11-18T02:14:52+08:00 sg-f5-01 Pool /Common/pool_hq_risk member /Common/10.50.20.11:8443 monitor status down. [ /Common/https_head: down ]
+2026-11-18T02:14:53+08:00 sg-f5-01 Pool /Common/pool_hq_risk member /Common/10.50.20.12:8443 monitor status down. [ /Common/https_head: down ]
+2026-11-18T02:15:20+08:00 sg-f5-01 Pool /Common/pool_hq_trading member /Common/10.50.10.11:443 monitor status down. [ /Common/https_head: down ]
+2026-11-18T02:15:21+08:00 sg-f5-01 Pool /Common/pool_hq_trading member /Common/10.50.10.12:443 monitor status down. [ /Common/https_head: down ]
+2026-11-18T02:15:22+08:00 sg-f5-01 Pool /Common/pool_hq_risk member /Common/10.50.20.11:8443 monitor status down. [ /Common/https_head: down ]
+2026-11-18T02:15:23+08:00 sg-f5-01 Pool /Common/pool_hq_risk member /Common/10.50.20.12:8443 monitor status down. [ /Common/https_head: down ]
+2026-11-18T02:15:50+08:00 sg-f5-01 Pool /Common/pool_hq_trading member /Common/10.50.10.11:443 monitor status down. [ /Common/https_head: down ]
+2026-11-18T02:15:51+08:00 sg-f5-01 Pool /Common/pool_hq_trading member /Common/10.50.10.12:443 monitor status down. [ /Common/https_head: down ]
+2026-11-18T02:15:52+08:00 sg-f5-01 Pool /Common/pool_hq_risk member /Common/10.50.20.11:8443 monitor status down. [ /Common/https_head: down ]
+2026-11-18T02:15:53+08:00 sg-f5-01 Pool /Common/pool_hq_risk member /Common/10.50.20.12:8443 monitor status down. [ /Common/https_head: down ]
+2026-11-18T02:16:20+08:00 sg-f5-01 Pool /Common/pool_hq_trading member /Common/10.50.10.11:443 monitor status down. [ /Common/https_head: down ]
+2026-11-18T02:16:21+08:00 sg-f5-01 Pool /Common/pool_hq_trading member /Common/10.50.10.12:443 monitor status down. [ /Common/https_head: down ]
+2026-11-18T02:16:22+08:00 sg-f5-01 Pool /Common/pool_hq_risk member /Common/10.50.20.11:8443 monitor status down. [ /Common/https_head: down ]
+2026-11-18T02:16:23+08:00 sg-f5-01 Pool /Common/pool_hq_risk member /Common/10.50.20.12:8443 monitor status down. [ /Common/https_head: down ]
+2026-11-18T02:16:50+08:00 sg-f5-01 Pool /Common/pool_hq_trading member /Common/10.50.10.11:443 monitor status down. [ /Common/https_head: down ]
+2026-11-18T02:16:51+08:00 sg-f5-01 Pool /Common/pool_hq_trading member /Common/10.50.10.12:443 monitor status down. [ /Common/https_head: down ]
+2026-11-18T02:16:52+08:00 sg-f5-01 Pool /Common/pool_hq_risk member /Common/10.50.20.11:8443 monitor status down. [ /Common/https_head: down ]
+2026-11-18T02:16:53+08:00 sg-f5-01 Pool /Common/pool_hq_risk member /Common/10.50.20.12:8443 monitor status down. [ /Common/https_head: down ]
+2026-11-18T02:58:40+08:00 sg-wan-01 %LINK-3-UPDOWN: Interface TenGigabitEthernet0/1/0, changed state to up
+2026-11-18T02:58:45+08:00 sg-wan-01 %BGP-5-ADJCHANGE: neighbor 192.0.2.1 Up
+2026-11-18T02:58:47+08:00 sg-wan-01 %BGP-5-ADJCHANGE: neighbor 10.255.0.1 Up
+2026-11-18T02:58:50+08:00 hk-wan-01 %BGP-5-ADJCHANGE: neighbor 10.255.0.1 Up
+2026-11-18T02:58:51+08:00 tyo-wan-01 %BGP-5-ADJCHANGE: neighbor 10.255.0.1 Up
+2026-11-18T02:59:10+08:00 sg-f5-01 Pool /Common/pool_hq_trading member /Common/10.50.10.11:443 monitor status up. [ /Common/https_head: up ]
+2026-11-18T02:59:10+08:00 sg-f5-01 Pool /Common/pool_hq_trading member /Common/10.50.10.12:443 monitor status up. [ /Common/https_head: up ]
+2026-11-18T02:59:10+08:00 sg-f5-01 Pool /Common/pool_hq_risk member /Common/10.50.20.11:8443 monitor status up. [ /Common/https_head: up ]
+2026-11-18T02:59:10+08:00 sg-f5-01 Pool /Common/pool_hq_risk member /Common/10.50.20.12:8443 monitor status up. [ /Common/https_head: up ]
+2026-11-18T15:02:00+08:00 sg-acc-12 %LINK-3-UPDOWN: Interface GigabitEthernet1/0/24, changed state to down
+2026-11-18T15:02:25+08:00 sg-acc-12 %LINK-3-UPDOWN: Interface GigabitEthernet1/0/24, changed state to up
+2026-11-18T15:02:50+08:00 sg-acc-12 %LINK-3-UPDOWN: Interface GigabitEthernet1/0/24, changed state to down
+2026-11-18T15:03:15+08:00 sg-acc-12 %LINK-3-UPDOWN: Interface GigabitEthernet1/0/24, changed state to up
+2026-11-18T15:03:40+08:00 sg-acc-12 %LINK-3-UPDOWN: Interface GigabitEthernet1/0/24, changed state to down
+2026-11-18T15:04:00+08:00 sg-acc-12 %SNMP-5-COLDSTART: SNMP agent on host sg-acc-12 is undergoing a cold start
+2026-11-18T15:04:05+08:00 sg-acc-12 %LINK-3-UPDOWN: Interface GigabitEthernet1/0/24, changed state to up
+2026-11-18T15:04:30+08:00 sg-acc-12 %LINK-3-UPDOWN: Interface GigabitEthernet1/0/24, changed state to down
+2026-11-18T15:04:55+08:00 sg-acc-12 %LINK-3-UPDOWN: Interface GigabitEthernet1/0/24, changed state to up
+2026-11-18T15:05:20+08:00 sg-acc-12 %LINK-3-UPDOWN: Interface GigabitEthernet1/0/24, changed state to down
+2026-11-18T15:05:45+08:00 sg-acc-12 %LINK-3-UPDOWN: Interface GigabitEthernet1/0/24, changed state to up
+2026-11-18T15:06:10+08:00 sg-acc-12 %LINK-3-UPDOWN: Interface GigabitEthernet1/0/24, changed state to down
+2026-11-18T15:06:35+08:00 sg-acc-12 %LINK-3-UPDOWN: Interface GigabitEthernet1/0/24, changed state to up
+2026-11-18T15:07:00+08:00 sg-acc-12 %LINK-3-UPDOWN: Interface GigabitEthernet1/0/24, changed state to down
+2026-11-18T15:07:25+08:00 sg-acc-12 %LINK-3-UPDOWN: Interface GigabitEthernet1/0/24, changed state to up
+2026-11-18T22:31:12+08:00 sg-fw-01 HA Group 1: Moved from state Active to state Passive
+2026-11-18T22:31:13+08:00 sg-fw-02 HA Group 1: Moved from state Passive to state Active
+2026-11-18T22:31:40+08:00 sg-fw-02 dataplane cpu utilization high (92%)
+2026-11-18T22:33:02+08:00 sg-fw-02 admin login: user admin password=Sup3rS3cret! from 10.0.9.50

@@ -1,0 +1,35 @@
+id: 17-hub-logs-lost
+title: Singapore hub logs lost with the outage; only HK and Tokyo report
+difficulty: hard
+tags:
+- wan
+- missing-alarm
+- silent-device
+topology: ../data/topology.yaml
+discovered_at: '2026-11-20T02:14:00+08:00'
+truth:
+  device: sg-wan-01
+  fault_type: carrier_link_failure
+notes: The syslog server sits behind the failed path in this case, so Singapore's own alarms never arrived. Two sites failing
+  at once points to their shared upstream.
+changes: []
+device_state:
+  sg-wan-01:
+    show interface tengigabitethernet0/1/0: "TenGigabitEthernet0/1/0 is down, line protocol is down\n  Description: CARRIER-BACKBONE\
+      \ to HQ DC (circuit CARRIER-A-SG-HQ-0001)\n  Last input 00:14:51, output 00:14:51\n  Input errors 0, CRC 0, carrier\
+      \ transitions 1"
+    show interfaces summary: TenGigabitEthernet0/1/0 down/down (CARRIER-BACKBONE). All other interfaces up/up.
+    show ip bgp summary: '192.0.2.1 Idle (Active) 00:14:50
+
+      10.255.0.1 Idle 00:14:49
+
+      10.0.1.1 Established 34d'
+    show logging last 20: 'Logging host 10.0.9.20 unreachable since 02:14:03 (buffered locally): %LINK-3-UPDOWN: Interface
+      TenGigabitEthernet0/1/0, changed state to down'
+logs: '2026-11-20T02:09:00+08:00 hk-wan-01 %NTP-5-PEERSYNC: NTP synced to peer 10.8.9.1
+
+  2026-11-20T02:14:03+08:00 hk-wan-01 %BGP-5-ADJCHANGE: neighbor 10.255.0.1 Down Hold timer expired
+
+  2026-11-20T02:14:04+08:00 tyo-wan-01 %BGP-5-ADJCHANGE: neighbor 10.255.0.1 Down Hold timer expired
+
+  '

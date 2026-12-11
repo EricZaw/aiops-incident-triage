@@ -1,0 +1,95 @@
+id: 03-optical-los
+title: Optical loss of signal on the DWDM carrying the backbone
+difficulty: easy
+tags:
+- optical
+topology: ../data/topology.yaml
+discovered_at: '2026-11-20T02:14:00+08:00'
+truth:
+  device: sg-dwdm-01
+  fault_type: optical_failure
+notes: LOS logged on the DWDM.
+changes: []
+device_state:
+  sg-dwdm-01:
+    show alarms: 'CRITICAL LOS OTU2 port 1/1/1 raised 02:14:02
+
+      Rx power -40.0 dBm (threshold -18 dBm)'
+  sg-wan-01:
+    show interface tengigabitethernet0/1/0: "TenGigabitEthernet0/1/0 is down, line protocol is down\n  Description: CARRIER-BACKBONE\
+      \ to HQ DC (circuit CARRIER-A-SG-HQ-0001)\n  Last input 00:14:51, output 00:14:51\n  Input errors 0, CRC 0, carrier\
+      \ transitions 1"
+    show interfaces summary: TenGigabitEthernet0/1/0 down/down (CARRIER-BACKBONE). All other interfaces up/up.
+    show ip bgp summary: '192.0.2.1 Idle (Active) 00:14:50
+
+      10.255.0.1 Idle 00:14:49
+
+      10.0.1.1 Established 34d'
+logs: '2026-11-20T02:10:00+08:00 sg-core-01 %SYS-6-LOGGINGHOST_STARTSTOP: Logging to host 10.0.9.20 port 514 started
+
+  2026-11-20T02:12:00+08:00 sg-wan-01 %NTP-5-PEERSYNC: NTP synced to peer 10.0.9.1
+
+  2026-11-20T02:14:02+08:00 sg-dwdm-01 ALARM: LOS on OTU2 port 1/1/1 (CRITICAL) far-end HQ-DWDM-01
+
+  2026-11-20T02:14:03+08:00 sg-wan-01 %LINK-3-UPDOWN: Interface TenGigabitEthernet0/1/0, changed state to down
+
+  2026-11-20T02:14:03+08:00 sg-wan-01 %LINEPROTO-5-UPDOWN: Line protocol on Interface TenGigabitEthernet0/1/0, changed state
+  to down
+
+  2026-11-20T02:14:05+08:00 sg-wan-01 %BGP-5-ADJCHANGE: neighbor 10.255.0.1 Down Interface flap
+
+  2026-11-20T02:14:07+08:00 hk-wan-01 %BGP-5-ADJCHANGE: neighbor 10.255.0.1 Down Hold timer expired
+
+  2026-11-20T02:14:08+08:00 tyo-wan-01 %BGP-5-ADJCHANGE: neighbor 10.255.0.1 Down Hold timer expired
+
+  2026-11-20T02:14:21+08:00 sg-f5-01 Pool /Common/pool_hq_trading member /Common/10.50.10.11:443 monitor status down. [ /Common/https_head:
+  down ]
+
+  2026-11-20T02:14:22+08:00 sg-f5-01 Pool /Common/pool_hq_trading member /Common/10.50.10.12:443 monitor status down. [ /Common/https_head:
+  down ]
+
+  2026-11-20T02:14:23+08:00 sg-f5-01 Pool /Common/pool_hq_risk member /Common/10.50.20.11:8443 monitor status down. [ /Common/https_head:
+  down ]
+
+  2026-11-20T02:14:24+08:00 sg-f5-01 Pool /Common/pool_hq_risk member /Common/10.50.20.12:8443 monitor status down. [ /Common/https_head:
+  down ]
+
+  2026-11-20T02:14:51+08:00 sg-f5-01 Pool /Common/pool_hq_trading member /Common/10.50.10.11:443 monitor status down. [ /Common/https_head:
+  down ]
+
+  2026-11-20T02:14:52+08:00 sg-f5-01 Pool /Common/pool_hq_trading member /Common/10.50.10.12:443 monitor status down. [ /Common/https_head:
+  down ]
+
+  2026-11-20T02:14:53+08:00 sg-f5-01 Pool /Common/pool_hq_risk member /Common/10.50.20.11:8443 monitor status down. [ /Common/https_head:
+  down ]
+
+  2026-11-20T02:14:54+08:00 sg-f5-01 Pool /Common/pool_hq_risk member /Common/10.50.20.12:8443 monitor status down. [ /Common/https_head:
+  down ]
+
+  2026-11-20T02:15:21+08:00 sg-f5-01 Pool /Common/pool_hq_trading member /Common/10.50.10.11:443 monitor status down. [ /Common/https_head:
+  down ]
+
+  2026-11-20T02:15:22+08:00 sg-f5-01 Pool /Common/pool_hq_trading member /Common/10.50.10.12:443 monitor status down. [ /Common/https_head:
+  down ]
+
+  2026-11-20T02:15:23+08:00 sg-f5-01 Pool /Common/pool_hq_risk member /Common/10.50.20.11:8443 monitor status down. [ /Common/https_head:
+  down ]
+
+  2026-11-20T02:15:24+08:00 sg-f5-01 Pool /Common/pool_hq_risk member /Common/10.50.20.12:8443 monitor status down. [ /Common/https_head:
+  down ]
+
+  2026-11-20T02:15:51+08:00 sg-f5-01 Pool /Common/pool_hq_trading member /Common/10.50.10.11:443 monitor status down. [ /Common/https_head:
+  down ]
+
+  2026-11-20T02:15:52+08:00 sg-f5-01 Pool /Common/pool_hq_trading member /Common/10.50.10.12:443 monitor status down. [ /Common/https_head:
+  down ]
+
+  2026-11-20T02:15:53+08:00 sg-f5-01 Pool /Common/pool_hq_risk member /Common/10.50.20.11:8443 monitor status down. [ /Common/https_head:
+  down ]
+
+  2026-11-20T02:15:54+08:00 sg-f5-01 Pool /Common/pool_hq_risk member /Common/10.50.20.12:8443 monitor status down. [ /Common/https_head:
+  down ]
+
+  2026-11-20T02:29:00+08:00 sg-acc-12 %SEC_LOGIN-5-LOGIN_SUCCESS: Login Success [user: noc_ro] [Source: 10.0.9.50]
+
+  '

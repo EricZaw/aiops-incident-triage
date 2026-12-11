@@ -1,0 +1,38 @@
+# Read-only diagnostic runbooks (no configuration steps; remediation is a human decision).
+runbooks:
+  carrier_link_failure:
+    checks: ["show interface <carrier-if>: down/down vs up/down, carrier transitions, CRC",
+             "show ip bgp summary: which sessions dropped",
+             "Check the DWDM / optical layer underneath before blaming the carrier",
+             "Open a carrier ticket with the circuit ID"]
+    escalate: Carrier NOC (circuit ID), then network on-call manager for P1
+  optical_failure:
+    checks: ["show alarms on the DWDM shelf", "show optical power: Rx below threshold means loss of signal"]
+    escalate: Optical / carrier field services
+  routing_failure:
+    checks: ["show ip bgp neighbors <peer>: last reset reason", "Confirm the interface and path are up",
+             "Check recent changes on both peers"]
+    escalate: Network engineering on-call
+  device_failure:
+    checks: ["Is the device reachable on management?", "Console server status and power (PDU)",
+             "Which neighbours lost links at the same time?"]
+    escalate: Data centre hands-and-eyes, hardware vendor
+  firewall_ha_failover:
+    checks: ["show high-availability state: failover reason (link/path monitoring, suspended)",
+             "Confirm sessions are passing on the new active", "Do not fail back outside a change window"]
+    escalate: Security engineering
+  change_induced:
+    checks: ["Identify the change record and implementer", "Compare failure start time with change steps",
+             "Check post-change verification results"]
+    escalate: Change owner and implementer first; decide on rollback with the change manager
+  lb_backend_failure:
+    checks: ["show ltm pool members: down reason (timeout vs connection refused)",
+             "Check the network path to the pool members (BGP, RTT, loss)",
+             "Connection refused = servers answer with RST: application problem"]
+    escalate: Application support for the affected service
+  access_port_flap:
+    checks: ["show interfaces status / counters errors on the port", "Check cable, patch panel and NIC"]
+    escalate: Desktop / site support
+  resource_exhaustion:
+    checks: ["show running resource-monitor: CPU, sessions, top sources", "Check recent onboarding or traffic changes"]
+    escalate: Security engineering and capacity management

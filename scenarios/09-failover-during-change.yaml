@@ -1,0 +1,36 @@
+id: 09-failover-during-change
+title: Firewall failover inside an approved PAN-OS upgrade window
+difficulty: easy
+tags:
+- firewall
+- change
+topology: ../data/topology.yaml
+discovered_at: '2026-11-20T02:14:00+08:00'
+truth:
+  device: sg-fw-01
+  fault_type: change_induced
+notes: Failover starts inside CHG0012345 on the same devices.
+changes:
+- id: CHG0012345
+  devices:
+  - sg-fw-01
+  - sg-fw-02
+  start: '2026-11-20T02:04:00+08:00'
+  end: '2026-11-20T03:34:00+08:00'
+  summary: PAN-OS upgrade on Singapore firewall HA pair
+device_state:
+  sg-fw-01:
+    show high-availability state: 'Local state: suspended (software upgrade in progress, 10.2.9 -> 11.1.4)'
+logs: '2026-11-20T02:10:00+08:00 sg-core-01 %SYS-6-LOGGINGHOST_STARTSTOP: Logging to host 10.0.9.20 port 514 started
+
+  2026-11-20T02:12:00+08:00 sg-wan-01 %NTP-5-PEERSYNC: NTP synced to peer 10.0.9.1
+
+  2026-11-20T02:14:10+08:00 sg-fw-01 HA Group 1: Moved from state Active to state Passive
+
+  2026-11-20T02:14:11+08:00 sg-fw-02 HA Group 1: Moved from state Passive to state Active
+
+  2026-11-20T02:14:40+08:00 sg-fw-02 dataplane cpu utilization high (91%)
+
+  2026-11-20T02:29:00+08:00 sg-acc-12 %SEC_LOGIN-5-LOGIN_SUCCESS: Login Success [user: noc_ro] [Source: 10.0.9.50]
+
+  '

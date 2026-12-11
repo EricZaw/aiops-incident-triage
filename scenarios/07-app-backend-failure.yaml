@@ -1,0 +1,107 @@
+id: 07-app-backend-failure
+title: Trading app servers stop answering; only the load balancer alarms
+difficulty: hard
+tags:
+- application
+- outside-network
+topology: ../data/topology.yaml
+discovered_at: '2026-11-20T02:14:00+08:00'
+truth:
+  device: hq-app-cluster
+  fault_type: lb_backend_failure
+notes: 'Rules blame the F5. The pool shows TCP RST (connection refused): the network path works, servers do not.'
+changes: []
+device_state:
+  sg-f5-01:
+    show ltm pool members: 'pool_hq_trading: 10.50.10.11:443 down (TCP RST - connection refused), 10.50.10.12:443 down (TCP
+      RST)
+
+      pool_hq_risk: both members down (TCP RST)
+
+      Last change 02:14:05. Path RTT to 10.50.10.11: 212 ms, 0% loss.'
+  hq-app-cluster:
+    show cluster status: 'Cluster DEGRADED: trading-svc and risk-svc stopped on all nodes after failed deployment job ''release-2026.11.20''
+      at 02:13:58.'
+  sg-wan-01:
+    show ip bgp summary: '192.0.2.1 Established 41d
+
+      10.255.0.1 Established 41d'
+logs: '2026-11-20T02:10:00+08:00 sg-core-01 %SYS-6-LOGGINGHOST_STARTSTOP: Logging to host 10.0.9.20 port 514 started
+
+  2026-11-20T02:12:00+08:00 sg-wan-01 %NTP-5-PEERSYNC: NTP synced to peer 10.0.9.1
+
+  2026-11-20T02:14:05+08:00 sg-f5-01 Pool /Common/pool_hq_trading member /Common/10.50.10.11:443 monitor status down. [ /Common/https_head:
+  down, connection refused ]
+
+  2026-11-20T02:14:06+08:00 sg-f5-01 Pool /Common/pool_hq_trading member /Common/10.50.10.12:443 monitor status down. [ /Common/https_head:
+  down, connection refused ]
+
+  2026-11-20T02:14:07+08:00 sg-f5-01 Pool /Common/pool_hq_risk member /Common/10.50.20.11:8443 monitor status down. [ /Common/https_head:
+  down, connection refused ]
+
+  2026-11-20T02:14:08+08:00 sg-f5-01 Pool /Common/pool_hq_risk member /Common/10.50.20.12:8443 monitor status down. [ /Common/https_head:
+  down, connection refused ]
+
+  2026-11-20T02:14:35+08:00 sg-f5-01 Pool /Common/pool_hq_trading member /Common/10.50.10.11:443 monitor status down. [ /Common/https_head:
+  down, connection refused ]
+
+  2026-11-20T02:14:36+08:00 sg-f5-01 Pool /Common/pool_hq_trading member /Common/10.50.10.12:443 monitor status down. [ /Common/https_head:
+  down, connection refused ]
+
+  2026-11-20T02:14:37+08:00 sg-f5-01 Pool /Common/pool_hq_risk member /Common/10.50.20.11:8443 monitor status down. [ /Common/https_head:
+  down, connection refused ]
+
+  2026-11-20T02:14:38+08:00 sg-f5-01 Pool /Common/pool_hq_risk member /Common/10.50.20.12:8443 monitor status down. [ /Common/https_head:
+  down, connection refused ]
+
+  2026-11-20T02:15:05+08:00 sg-f5-01 Pool /Common/pool_hq_trading member /Common/10.50.10.11:443 monitor status down. [ /Common/https_head:
+  down, connection refused ]
+
+  2026-11-20T02:15:06+08:00 sg-f5-01 Pool /Common/pool_hq_trading member /Common/10.50.10.12:443 monitor status down. [ /Common/https_head:
+  down, connection refused ]
+
+  2026-11-20T02:15:07+08:00 sg-f5-01 Pool /Common/pool_hq_risk member /Common/10.50.20.11:8443 monitor status down. [ /Common/https_head:
+  down, connection refused ]
+
+  2026-11-20T02:15:08+08:00 sg-f5-01 Pool /Common/pool_hq_risk member /Common/10.50.20.12:8443 monitor status down. [ /Common/https_head:
+  down, connection refused ]
+
+  2026-11-20T02:15:35+08:00 sg-f5-01 Pool /Common/pool_hq_trading member /Common/10.50.10.11:443 monitor status down. [ /Common/https_head:
+  down, connection refused ]
+
+  2026-11-20T02:15:36+08:00 sg-f5-01 Pool /Common/pool_hq_trading member /Common/10.50.10.12:443 monitor status down. [ /Common/https_head:
+  down, connection refused ]
+
+  2026-11-20T02:15:37+08:00 sg-f5-01 Pool /Common/pool_hq_risk member /Common/10.50.20.11:8443 monitor status down. [ /Common/https_head:
+  down, connection refused ]
+
+  2026-11-20T02:15:38+08:00 sg-f5-01 Pool /Common/pool_hq_risk member /Common/10.50.20.12:8443 monitor status down. [ /Common/https_head:
+  down, connection refused ]
+
+  2026-11-20T02:16:05+08:00 sg-f5-01 Pool /Common/pool_hq_trading member /Common/10.50.10.11:443 monitor status down. [ /Common/https_head:
+  down, connection refused ]
+
+  2026-11-20T02:16:06+08:00 sg-f5-01 Pool /Common/pool_hq_trading member /Common/10.50.10.12:443 monitor status down. [ /Common/https_head:
+  down, connection refused ]
+
+  2026-11-20T02:16:07+08:00 sg-f5-01 Pool /Common/pool_hq_risk member /Common/10.50.20.11:8443 monitor status down. [ /Common/https_head:
+  down, connection refused ]
+
+  2026-11-20T02:16:08+08:00 sg-f5-01 Pool /Common/pool_hq_risk member /Common/10.50.20.12:8443 monitor status down. [ /Common/https_head:
+  down, connection refused ]
+
+  2026-11-20T02:16:35+08:00 sg-f5-01 Pool /Common/pool_hq_trading member /Common/10.50.10.11:443 monitor status down. [ /Common/https_head:
+  down, connection refused ]
+
+  2026-11-20T02:16:36+08:00 sg-f5-01 Pool /Common/pool_hq_trading member /Common/10.50.10.12:443 monitor status down. [ /Common/https_head:
+  down, connection refused ]
+
+  2026-11-20T02:16:37+08:00 sg-f5-01 Pool /Common/pool_hq_risk member /Common/10.50.20.11:8443 monitor status down. [ /Common/https_head:
+  down, connection refused ]
+
+  2026-11-20T02:16:38+08:00 sg-f5-01 Pool /Common/pool_hq_risk member /Common/10.50.20.12:8443 monitor status down. [ /Common/https_head:
+  down, connection refused ]
+
+  2026-11-20T02:29:00+08:00 sg-acc-12 %SEC_LOGIN-5-LOGIN_SUCCESS: Login Success [user: noc_ro] [Source: 10.0.9.50]
+
+  '

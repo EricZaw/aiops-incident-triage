@@ -1,0 +1,72 @@
+id: 05-bgp-session-down
+title: BGP to HQ drops while the carrier link stays up
+difficulty: easy
+tags:
+- routing
+topology: ../data/topology.yaml
+discovered_at: '2026-11-20T02:14:00+08:00'
+truth:
+  device: sg-wan-01
+  fault_type: routing_failure
+notes: Link is up; BGP hold timer expired.
+changes: []
+device_state:
+  sg-wan-01:
+    show interface tengigabitethernet0/1/0: "TenGigabitEthernet0/1/0 is up, line protocol is up\n  Description: CARRIER-BACKBONE\
+      \ to HQ DC\n  Input errors 0, CRC 0"
+    show interfaces summary: All interfaces up/up.
+    show ip bgp summary: '192.0.2.1 Established 41d
+
+      10.255.0.1 Active 00:09:12 (reset: hold time expired)'
+    show ip bgp neighbors 10.255.0.1: "BGP neighbor is 10.255.0.1, remote AS 65010, state Active\n  Last reset 00:09:12, due\
+      \ to BGP Notification received from neighbor: hold time expired\n  Neighbor sent no keepalives for 180s; transport path\
+      \ is up (ping 10.255.0.1 via carrier: 0% loss)"
+logs: '2026-11-20T02:10:00+08:00 sg-core-01 %SYS-6-LOGGINGHOST_STARTSTOP: Logging to host 10.0.9.20 port 514 started
+
+  2026-11-20T02:12:00+08:00 sg-wan-01 %NTP-5-PEERSYNC: NTP synced to peer 10.0.9.1
+
+  2026-11-20T02:14:01+08:00 sg-wan-01 %BGP-5-ADJCHANGE: neighbor 10.255.0.1 Down Hold timer expired
+
+  2026-11-20T02:14:03+08:00 hk-wan-01 %BGP-5-ADJCHANGE: neighbor 10.255.0.1 Down Hold timer expired
+
+  2026-11-20T02:14:04+08:00 tyo-wan-01 %BGP-5-ADJCHANGE: neighbor 10.255.0.1 Down Hold timer expired
+
+  2026-11-20T02:14:17+08:00 sg-f5-01 Pool /Common/pool_hq_trading member /Common/10.50.10.11:443 monitor status down. [ /Common/https_head:
+  down ]
+
+  2026-11-20T02:14:18+08:00 sg-f5-01 Pool /Common/pool_hq_trading member /Common/10.50.10.12:443 monitor status down. [ /Common/https_head:
+  down ]
+
+  2026-11-20T02:14:19+08:00 sg-f5-01 Pool /Common/pool_hq_risk member /Common/10.50.20.11:8443 monitor status down. [ /Common/https_head:
+  down ]
+
+  2026-11-20T02:14:20+08:00 sg-f5-01 Pool /Common/pool_hq_risk member /Common/10.50.20.12:8443 monitor status down. [ /Common/https_head:
+  down ]
+
+  2026-11-20T02:14:47+08:00 sg-f5-01 Pool /Common/pool_hq_trading member /Common/10.50.10.11:443 monitor status down. [ /Common/https_head:
+  down ]
+
+  2026-11-20T02:14:48+08:00 sg-f5-01 Pool /Common/pool_hq_trading member /Common/10.50.10.12:443 monitor status down. [ /Common/https_head:
+  down ]
+
+  2026-11-20T02:14:49+08:00 sg-f5-01 Pool /Common/pool_hq_risk member /Common/10.50.20.11:8443 monitor status down. [ /Common/https_head:
+  down ]
+
+  2026-11-20T02:14:50+08:00 sg-f5-01 Pool /Common/pool_hq_risk member /Common/10.50.20.12:8443 monitor status down. [ /Common/https_head:
+  down ]
+
+  2026-11-20T02:15:17+08:00 sg-f5-01 Pool /Common/pool_hq_trading member /Common/10.50.10.11:443 monitor status down. [ /Common/https_head:
+  down ]
+
+  2026-11-20T02:15:18+08:00 sg-f5-01 Pool /Common/pool_hq_trading member /Common/10.50.10.12:443 monitor status down. [ /Common/https_head:
+  down ]
+
+  2026-11-20T02:15:19+08:00 sg-f5-01 Pool /Common/pool_hq_risk member /Common/10.50.20.11:8443 monitor status down. [ /Common/https_head:
+  down ]
+
+  2026-11-20T02:15:20+08:00 sg-f5-01 Pool /Common/pool_hq_risk member /Common/10.50.20.12:8443 monitor status down. [ /Common/https_head:
+  down ]
+
+  2026-11-20T02:29:00+08:00 sg-acc-12 %SEC_LOGIN-5-LOGIN_SUCCESS: Login Success [user: noc_ro] [Source: 10.0.9.50]
+
+  '
